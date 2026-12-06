@@ -1,5 +1,8 @@
 # Silverguiden
 
+## Project Structure
+
+```text
 silverguiden/
 ├── coins_1525/
 │   ├── __init__.py
@@ -23,3 +26,4 @@ silverguiden/
 │   ├── test_daler.py
 │   └── test_skilling.py
 └── main.py                # Entry point combining all coin modules
+```
