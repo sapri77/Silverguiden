@@ -1,5 +1,27 @@
 # Silverguiden
 
+## Getting Started (Virtual Environment)
+
+To ensure everyone in the team uses the exact same package versions, set up a local `.venv` after cloning the repository.
+
+### Windows (PowerShell / CMD)
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### Mac / Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+> **Tip:** Once `(.venv)` appears on the left side of your terminal prompt, your virtual environment is active and ready to use.
+
 ## Project Structure
 
 ```text
