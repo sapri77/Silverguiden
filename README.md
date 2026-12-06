@@ -49,3 +49,20 @@ silverguiden/
 │   └── test_skilling.py
 └── main.py                # Entry point combining all coin modules
 ```
+
+## Running Tests
+
+Make sure your virtual environment (`.venv`) is active and run the tests from the project root directory (`Silverguiden/`):
+
+```bash
+# Run all unit tests
+python3 -m pytest
+
+# Run tests with detailed output
+python3 -m pytest -v
+
+# Run a specific test file (e.g., for Fyrk)
+python3 -m pytest tests/test_fyrk.py
+```
+
+> **Note:** Always run `python3 -m pytest` from the root directory rather than executing test files directly (`python3 tests/...`) so that Python automatically adds the project root to its path and locates the `coins_1525` package.
