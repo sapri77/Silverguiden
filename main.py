@@ -21,96 +21,40 @@ CONVERTERS_1525 = {
 }
 
 
-def convert_1525(amount: float, from_coin: str, to_coin: str) -> float:
-  """Convert an amount between any two 1525 coin denominations via penningar."""
-  # Validate that the input amount is not negative
+def convert_1525(amount: float, coin: str) -> dict[str, float]:
+  """Convert an amount of a 1525 coin to penningar and all other denominations."""
   if amount < 0:
     raise ValueError("Amount cannot be negative.")
 
-  # Normalize user input to lowercase and remove extra whitespace
-  from_key = from_coin.lower().strip()
-  to_key = to_coin.lower().strip()
+  key = coin.lower().strip()
+  if key not in CONVERTERS_1525:
+    raise ValueError(f"Unknown denomination: '{coin}'")
 
-  # Ensure both source and target denominations exist in our lookup dictionary
-  if from_key not in CONVERTERS_1525:
-    raise ValueError(f"Unknown denomination: '{from_coin}'")
-  if to_key not in CONVERTERS_1525:
-    raise ValueError(f"Unknown denomination: '{to_coin}'")
+  # 1. Convert input coin to the base unit (penningar)
+  penningar = CONVERTERS_1525[key][0](amount)
 
-  # Step 1: Convert the source coin into the common base unit (penningar)
-  penningar = CONVERTERS_1525[from_key][0](amount)
-
-  # Step 2: Convert from penningar into the requested target denomination
-  return CONVERTERS_1525[to_key][1](penningar)
-
-
-def convert_to_all_1525(amount: float, from_coin: str) -> dict[str, float]:
-  """Convert an amount of a 1525 denomination into all available denominations."""
-  if amount < 0:
-    raise ValueError("Amount cannot be negative.")
-
-  from_key = from_coin.lower().strip()
-  if from_key not in CONVERTERS_1525:
-    raise ValueError(f"Unknown denomination: '{from_coin}'")
-
-  # Convert the input amount to penningar once so we can reuse it for all targets
-  penningar = CONVERTERS_1525[from_key][0](amount)
-
-  # Loop only over denominations currently registered in CONVERTERS_1525 (excluding 'riksdaler' alias)
+  # 2. Convert penningar back to every denomination (excluding 'riksdaler' alias)
   return {
-      denom: converters[1](penningar)
-      for denom, converters in CONVERTERS_1525.items()
-      if denom != "riksdaler"
+      name: fn_from(penningar)
+      for name, (_, fn_from) in CONVERTERS_1525.items()
+      if name != "riksdaler"
   }
 
 
 def main() -> None:
-  """Run an interactive CLI menu for Sprint 1."""
-  print("=== Silverguiden: 1525 Coin Converter ===")
-  print(
-      "Denominations: penning, fyrk, ortug, ore, ferding, mark,"
-      " daler/riksdaler"
-  )
+  try:
+    amount = float(input("Amount: "))
+    coin = input("Denomination: ")
 
-  # Keep the CLI running in a loop until the user explicitly chooses to exit
-  while True:
-    print("\n1. Convert between two denominations")
-    print("2. Convert to all 1525 denominations")
-    print("3. Exit")
-    choice = input("Choose an option (1-3): ").strip()
+    results = convert_1525(amount, coin)
 
-    if choice == "3":
-      print("Exiting Silverguiden.")
-      break
+    print(f"\n{amount:g} {coin.strip()} equals:")
+    for name, value in results.items():
+      print(f"  {value:g} {name}")
 
-    if choice not in {"1", "2"}:
-      print("Invalid menu choice. Please enter 1, 2, or 3.")
-      continue
-
-    # Wrap input parsing and conversion in a try/except block so invalid text
-    # (e.g., letters instead of numbers) or negative values do not crash the app
-    try:
-      raw_amount = input("Enter amount: ").strip()
-      amount = float(
-          raw_amount
-      )  # Raises ValueError if raw_amount is not a valid number
-      from_coin = input("Convert from: ")
-
-      if choice == "1":
-        to_coin = input("Convert to: ")
-        result = convert_1525(amount, from_coin, to_coin)
-        # ':g' formats numbers cleanly without unnecessary trailing zeros (e.g., 768 instead of 768.0)
-        print(f"\nResult: {amount:g} {from_coin} = {result:g} {to_coin}")
-      else:
-        results = convert_to_all_1525(amount, from_coin)
-        print(f"\n{amount:g} {from_coin} equals:")
-        for denom, value in results.items():
-          print(f"  - {value:g} {denom}")
-
-    except ValueError as error:
-      print(f"\nInput error: {error}")
+  except ValueError as error:
+    print(f"Error: {error}")
 
 
-# Only run the interactive menu if this file is executed directly (not when imported in tests)
 if __name__ == "__main__":
   main()
