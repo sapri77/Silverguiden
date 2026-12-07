@@ -23,37 +23,85 @@ CONVERTERS_1525 = {
 
 def convert_1525(amount: float, from_coin: str, to_coin: str) -> float:
   """Convert an amount between any two 1525 coin denominations via penningar."""
+  if amount < 0:
+    raise ValueError("Amount cannot be negative.")
+
   from_key = from_coin.lower().strip()
   to_key = to_coin.lower().strip()
 
   if from_key not in CONVERTERS_1525:
-    raise ValueError(f"Unknown denomination: {from_coin}")
+    raise ValueError(f"Unknown denomination: '{from_coin}'")
   if to_key not in CONVERTERS_1525:
-    raise ValueError(f"Unknown denomination: {to_coin}")
+    raise ValueError(f"Unknown denomination: '{to_coin}'")
 
-  # 1. Convert source denomination -> penningar
-  to_penningar_fn = CONVERTERS_1525[from_key][0]
-  penningar = to_penningar_fn(amount)
+  penningar = CONVERTERS_1525[from_key][0](amount)
+  return CONVERTERS_1525[to_key][1](penningar)
 
-  # 2. Convert penningar -> target denomination
-  from_penningar_fn = CONVERTERS_1525[to_key][1]
-  return from_penningar_fn(penningar)
 
+def convert_to_all_1525(amount: float, from_coin: str) -> dict[str, float]:
+  """Convert an amount of a 1525 denomination into all seven denominations."""
+  if amount < 0:
+    raise ValueError("Amount cannot be negative.")
+
+  from_key = from_coin.lower().strip()
+  if from_key not in CONVERTERS_1525:
+    raise ValueError(f"Unknown denomination: '{from_coin}'")
+
+  penningar = CONVERTERS_1525[from_key][0](amount)
+
+  # Exclude 'riksdaler' alias so 'daler' is not listed twice
+  denominations = [
+      "penning",
+      "fyrk",
+      "ortug",
+      "ore",
+      "ferding",
+      "mark",
+      "daler",
+  ]
+  return {
+      denom: CONVERTERS_1525[denom][1](penningar) for denom in denominations
+  }
 
 def main() -> None:
   """Run an interactive CLI menu for Iteration 1."""
   print("=== Silverguiden: 1525 Coin Converter ===")
-  print("Available denominations: penning, fyrk, ortug, ore, ferding, mark, daler")
+  print(
+      "Denominations: penning, fyrk, ortug, ore, ferding, mark,"
+      " daler/riksdaler"
+  )
 
-  try:
-    amount = float(input("Enter amount: "))
-    from_coin = input("Convert from: ")
-    to_coin = input("Convert to: ")
+  while True:
+    print("\n1. Convert between two denominations")
+    print("2. Convert to all 1525 denominations")
+    print("3. Exit")
+    choice = input("Choose an option (1-3): ").strip()
 
-    result = convert_1525(amount, from_coin, to_coin)
-    print(f"\nResult: {amount} {from_coin} = {result:.2f} {to_coin}")
-  except ValueError as error:
-    print(f"\nError: {error}")
+    if choice == "3":
+      print("Exiting Silverguiden.")
+      break
+
+    if choice not in {"1", "2"}:
+      print("Invalid menu choice. Please enter 1, 2, or 3.")
+      continue
+
+    try:
+      raw_amount = input("Enter amount: ").strip()
+      amount = float(raw_amount)
+      from_coin = input("Convert from: ")
+
+      if choice == "1":
+        to_coin = input("Convert to: ")
+        result = convert_1525(amount, from_coin, to_coin)
+        print(f"\nResult: {amount:g} {from_coin} = {result:g} {to_coin}")
+      else:
+        results = convert_to_all_1525(amount, from_coin)
+        print(f"\n{amount:g} {from_coin} equals:")
+        for denom, value in results.items():
+          print(f"  - {value:g} {denom}")
+
+    except ValueError as error:
+      print(f"\nInput error: {error}")
 
 
 if __name__ == "__main__":
