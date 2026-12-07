@@ -1,4 +1,4 @@
-PENNINGAR_PER_FERDING: int = 6
+PENNINGAR_PER_FERDING: int = 48
 
 
 def ferding_till_penning(amount: float) -> float:
