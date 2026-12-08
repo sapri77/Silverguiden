@@ -10,8 +10,6 @@ from coins_1525.penning import penning_to_penningar, penningar_to_penning
 from coins_1790.skilling import penningar_to_skilling, skilling_to_penningar
 
 # Map each coin (1525 & 1790) to its (to_penningar, from_penningar) functions.
-# Note: Make sure coins_1790/skilling.py multiplies/divides by the exact integer 16
-# (768 penningar / 48 skilling = 16) rather than rounding via 0.67 ore to avoid rounding errors.
 CONVERTERS = {
     "penning": (penning_to_penningar, penningar_to_penning),
     "fyrk": (fyrk_to_penningar, penningar_to_fyrk),
@@ -71,13 +69,13 @@ def parse_coin_input(raw_input: str) -> list[tuple[float, str]]:
 
 def main() -> None:
   try:
-    raw = input("Enter coins (e.g. '24 skilling' or '2 mark, 24 skilling'): ")
+    raw = input("Mata in mynt (t.ex. '24 skilling' eller '2 mark, 24 skilling'): ")
     coins = parse_coin_input(raw)
     results = convert_mixed(coins)
 
     print("\nTotal value equals:")
     for name, value in results.items():
-      print(f"  {value:g} {name}")
+      print(f"  {round(value, 2):g} {name}")
 
   except ValueError as error:
     print(f"Error: {error}")
