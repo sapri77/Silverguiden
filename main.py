@@ -15,11 +15,12 @@ CONVERTERS = {
     "fyrk": (fyrk_to_penningar, penningar_to_fyrk),
     "ortug": (ortug_to_penningar, penningar_to_ortug),
     "ore": (ore_to_penningar, penningar_to_ore),
+    "skilling": (skilling_to_penningar, penningar_to_skilling),
     "ferding": (ferding_to_penningar, penningar_to_ferding),
     "mark": (mark_to_penningar, penningar_to_mark),
     "daler": (daler_to_penningar, penningar_to_daler),
     "riksdaler": (daler_to_penningar, penningar_to_daler),
-    "skilling": (skilling_to_penningar, penningar_to_skilling),
+    
 }
 
 
@@ -68,6 +69,7 @@ def parse_coin_input(raw_input: str) -> list[tuple[float, str]]:
 
 
 def main() -> None:
+  print("\n=== Silverguiden: 1525 & 1790 Myntomvandlare ===\n")
   try:
     raw = input("Mata in mynt (t.ex. '24 skilling' eller '2 mark, 24 skilling'): ")
     coins = parse_coin_input(raw)
