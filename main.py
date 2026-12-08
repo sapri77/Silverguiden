@@ -1,23 +1,23 @@
 """Main entry point for the Silverguiden coin conversion application (Sprint 1)."""
 
-#from coins_1525.daler import daler_to_penningar, penningar_to_daler
-#from coins_1525.ferding import ferding_to_penningar, penningar_to_ferding
+from coins_1525.daler import daler_to_penningar, penningar_to_daler
+from coins_1525.ferding import ferding_to_penningar, penningar_to_ferding
 from coins_1525.fyrk import fyrk_to_penningar, penningar_to_fyrk
-#from coins_1525.mark import mark_to_penningar, penningar_to_mark
-#from coins_1525.ore import ore_to_penningar, penningar_to_ore
-#from coins_1525.ortug import ortug_to_penningar, penningar_to_ortug
+from coins_1525.mark import mark_to_penningar, penningar_to_mark
+from coins_1525.ore import ore_to_penningar, penningar_to_ore
+from coins_1525.ortug import ortug_to_penningar, penningar_to_ortug
 from coins_1525.penning import penning_to_penningar, penningar_to_penning
 
 # Map each denomination to its conversion functions (to_penningar, from_penningar)
 CONVERTERS_1525 = {
     "penning": (penning_to_penningar, penningar_to_penning),
     "fyrk": (fyrk_to_penningar, penningar_to_fyrk),
-    # "ortug": (ortug_to_penningar, penningar_to_ortug),
-    # "ore": (ore_to_penningar, penningar_to_ore),
-    # "ferding": (ferding_to_penningar, penningar_to_ferding),
-    # "mark": (mark_to_penningar, penningar_to_mark),
-    # "daler": (daler_to_penningar, penningar_to_daler),
-    # "riksdaler": (daler_to_penningar, penningar_to_daler), # Alias with the same value as Daler
+    "ortug": (ortug_to_penningar, penningar_to_ortug),
+    "ore": (ore_to_penningar, penningar_to_ore),
+    "ferding": (ferding_to_penningar, penningar_to_ferding),
+    "mark": (mark_to_penningar, penningar_to_mark),
+    "daler": (daler_to_penningar, penningar_to_daler),
+    "riksdaler": (daler_to_penningar, penningar_to_daler), # Alias with the same value as Daler
 }
 
 
