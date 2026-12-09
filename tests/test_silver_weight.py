@@ -1,7 +1,8 @@
 """Unit tests for silver weight calculations."""
 
 import pytest
-from silver_weight import calculate_coin_silver_weight
+from main import convert_mixed
+from silver_weight import calculate_coin_silver_weight, calculate_silver_weight_from_daler
 
 
 def test_ferding_silver_weight() -> None:
@@ -40,3 +41,34 @@ def test_skilling_and_ortug_negative_amount_raises_error() -> None:
         calculate_coin_silver_weight(-1, "skilling")
     with pytest.raises(ValueError):
         calculate_coin_silver_weight(-1, "ortug")
+
+
+# --- Sprint 3 (#20): silver weight for several coins at once ---
+
+
+def total_silver_weight(coins: list[tuple[float, str]]) -> float:
+    """Sum the silver weight in grams for a list of (amount, coin) pairs."""
+    return sum(calculate_coin_silver_weight(amount, coin) for (amount, coin) in coins)
+
+
+def test_mixed_coins_silver_weight_three_decimals() -> None:
+    # 1 mark (6.2075 g) + 1 öre (0.7759 g) = 6.9834 g
+    assert round(total_silver_weight([(1, "mark"), (1, "ore")]), 3) == 6.983
+    # 1 daler (24.83 g) + 1 penning (0.0323 g) = 24.8623 g
+    assert round(total_silver_weight([(1, "daler"), (1, "penning")]), 3) == 24.862
+    # 3 öre + 5 skilling + 10 penning = 2.3278 + 2.5865 + 0.3233 = 5.2376 g
+    assert round(total_silver_weight([(3, "ore"), (5, "skilling"), (10, "penning")]), 3) == 5.238
+
+
+def test_mixed_1525_and_1790_coins_equal_one_daler() -> None:
+    # 2 mark + 24 skilling = 1 daler, so the total weight is exactly 24.830 g
+    assert round(total_silver_weight([(2, "mark"), (24, "skilling")]), 3) == 24.830
+
+
+def test_mixed_coins_silver_weight_via_main() -> None:
+    # Same path as the application: convert_mixed -> daler -> silver weight
+    results = convert_mixed([(1, "mark"), (1, "ore")])
+    assert round(calculate_silver_weight_from_daler(results["daler"]), 3) == 6.983
+
+    results = convert_mixed([(2, "mark"), (24, "skilling")])
+    assert round(calculate_silver_weight_from_daler(results["daler"]), 3) == 24.830
