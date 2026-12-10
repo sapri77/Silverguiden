@@ -87,6 +87,13 @@ def main():
     user_input = input(
         "Mata in mynt (t.ex. '24 skilling' eller '2 mark, 24 skilling'): "
     )
+    silver_price = float(input("Ange dagens silverpris (kr/g): "))
+    if silver_price < 0:
+      raise ValueError("Silverpriset kan inte vara negativt.")
+
+    mint_year = int(input("Ange myntets präglingsår: "))
+    if mint_year < 0:
+      raise ValueError("Präglingsåret kan inte vara negativt.")
     coins = split_coin_input(user_input)
     results = convert_mixed(coins)
 
