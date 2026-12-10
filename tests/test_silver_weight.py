@@ -43,6 +43,59 @@ def test_skilling_and_ortug_negative_amount_raises_error() -> None:
         calculate_coin_silver_weight(-1, "ortug")
 
 
+# --- Sprint 3 (#14): Daler and Mark ---
+
+
+def test_daler_silver_weight() -> None:
+    assert calculate_coin_silver_weight(1, "daler") == pytest.approx(24.83)
+    assert calculate_coin_silver_weight(2, "daler") == pytest.approx(49.66)
+    assert calculate_coin_silver_weight(0, "daler") == 0
+
+
+def test_riksdaler_has_same_silver_weight_as_daler() -> None:
+    assert calculate_coin_silver_weight(1, "riksdaler") == calculate_coin_silver_weight(1, "daler")
+
+
+def test_mark_silver_weight() -> None:
+    assert calculate_coin_silver_weight(1, "mark") == pytest.approx(6.208, abs=0.001)
+    assert calculate_coin_silver_weight(4, "mark") == pytest.approx(24.83)  # 4 mark equals 1 daler
+    assert calculate_coin_silver_weight(0, "mark") == 0
+
+
+def test_daler_and_mark_negative_amount_raises_error() -> None:
+    with pytest.raises(ValueError):
+        calculate_coin_silver_weight(-1, "daler")
+    with pytest.raises(ValueError):
+        calculate_coin_silver_weight(-1, "mark")
+
+
+# --- Sprint 3 (#17): Fyrk and Penning ---
+
+
+def test_fyrk_silver_weight() -> None:
+    assert calculate_coin_silver_weight(1, "fyrk") == pytest.approx(0.194, abs=0.001)
+    assert calculate_coin_silver_weight(128, "fyrk") == pytest.approx(24.83)  # 128 fyrk equals 1 daler
+    assert calculate_coin_silver_weight(0, "fyrk") == 0
+
+
+def test_penning_silver_weight() -> None:
+    assert calculate_coin_silver_weight(1, "penning") == pytest.approx(0.032, abs=0.001)
+    assert calculate_coin_silver_weight(768, "penning") == pytest.approx(24.83)  # 768 penningar equals 1 daler
+    assert calculate_coin_silver_weight(0, "penning") == 0
+
+
+def test_fyrk_and_penning_negative_amount_raises_error() -> None:
+    with pytest.raises(ValueError):
+        calculate_coin_silver_weight(-1, "fyrk")
+    with pytest.raises(ValueError):
+        calculate_coin_silver_weight(-1, "penning")
+
+
+def test_unknown_coin_raises_error() -> None:
+    with pytest.raises(ValueError):
+        calculate_coin_silver_weight(1, "krona")
+
+
 # --- Sprint 3 (#20): silver weight for several coins at once ---
 
 
