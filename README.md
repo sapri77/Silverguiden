@@ -27,17 +27,15 @@ pip install -r requirements.txt
 ```text
 silverguiden/
 ├── coins_1525/
-│   ├── __init__.py
-│   ├── penning.py         # Base unit (1 penning)
-│   ├── fyrk.py            # 1/4 öre = 6 penningar
-│   ├── ortug.py           # 1/3 öre = 8 penningar
-│   ├── ore.py             # 24 penningar
-│   ├── ferding.py         # 2 öre (1/4 mark) = 48 penningar
-│   ├── mark.py            # 8 öre = 192 penningar
-│   └── daler.py           # Daler / Riksdaler (4 mark / 32 öre) = 768 penningar
-├── coins_1790/            # Prepared for Iteration 2 (1 Daler = 48 skilling)
-│   ├── __init__.py
-│   └── skilling.py        # 1/48 daler = 2/3 öre = 16 penningar
+│   ├── penning.py               # Base unit (1 penning)
+│   ├── fyrk.py                  # 1/4 öre = 6 penningar
+│   ├── ortug.py                 # 1/3 öre = 8 penningar
+│   ├── ore.py                   # 24 penningar
+│   ├── ferding.py               # 2 öre (1/4 mark) = 48 penningar
+│   ├── mark.py                  # 8 öre = 192 penningar
+│   └── daler.py                 # Daler / Riksdaler (4 mark / 32 öre) = 768 penningar
+├── coins_1790/                  # 1790 coin system (1 Daler = 48 skilling)
+│   └── skilling.py              # 1/48 daler = 2/3 öre = 16 penningar
 ├── tests/
 │   ├── test_penning.py
 │   ├── test_fyrk.py
@@ -46,8 +44,13 @@ silverguiden/
 │   ├── test_ferding.py
 │   ├── test_mark.py
 │   ├── test_daler.py
-│   └── test_skilling.py
-└── main.py                # Entry point combining all coin modules
+│   ├── test_skilling.py
+│   ├── test_silver_weight.py
+│   ├── test_metal_value.py
+│   └── test_collector_value.py
+├── silver_weight.py             # Fine silver weight calculation (24.83 g per Daler)
+├── valuation.py                 # Metal value & collector value (10 kr/year surcharge)
+└── main.py                      # Entry point combining coin conversion and valuation
 ```
 
 ## Running Tests
