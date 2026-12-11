@@ -75,7 +75,8 @@ def split_coin_input(user_input):
           f"Invalid format: '{part.strip()}'. Use '<amount> <coin>'."
       )
 
-    amount = float(words[0])
+    raw_amount = words[0].replace(",", ".")
+    amount = float(raw_amount)
     coin = words[1]
     coins.append((amount, coin))
 
@@ -88,7 +89,8 @@ def main():
     user_input = input(
         "Mata in mynt (t.ex. '24 skilling' eller '2 mark, 24 skilling'): "
     )
-    silver_price = float(input("Ange dagens silverpris (kr/g): "))
+    raw_price = input("Ange dagens silverpris (kr/g): ")
+    silver_price = float(raw_price.replace(",", "."))
     if silver_price < 0:
       raise ValueError("Silverpriset kan inte vara negativt.")
 
@@ -115,7 +117,7 @@ def main():
     collector_value = calculate_collector_value(metal_value, mint_year)
     age_addition = collector_value - metal_value
 
-    print(f"Metallvärde: {metal_value:.2f} kr")
+    print(f"Silvervärde: {metal_value:.2f} kr")
     print(f"Ålderspåslag: {age_addition:.2f} kr")
     print(f"Totalt samlarvärde: {collector_value:.2f} kr")
 
