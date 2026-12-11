@@ -49,8 +49,30 @@ silverguiden/
 │   ├── test_metal_value.py
 │   └── test_collector_value.py
 ├── silver_weight.py             # Fine silver weight calculation (24.83 g per Daler)
-├── valuation.py                 # Metal value & collector value (10 kr/year surcharge)
+├── valuation.py                 # Metal value & collector value (10 kr/year age addition)
 └── main.py                      # Entry point combining coin conversion and valuation
+```
+
+## Usage
+
+Run the application from the project root:
+
+```bash
+python3 main.py
+```
+
+Example output:
+
+```text
+Mata in mynt: 1 riksdaler
+Ange dagens silverpris (kr/g): 16.86
+Ange präglingsår: 1790
+
+...
+Total silvervikt: 24.830 g
+Metallvärde: 418.63 kr
+Ålderspåslag (236 år): 2360.00 kr
+Totalt samlarvärde: 2778.63 kr
 ```
 
 ## Running Tests
