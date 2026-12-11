@@ -10,19 +10,15 @@ def calculate_metal_value(silver_weight, silver_price):
     return metal_value
 
 def calculate_collector_value(metal_value, mint_year, current_year=2026):
-    """Calculate the collector value based on the metal value and mint year."""
+    """Calculate the total collector value in SEK based on metal value and mint year."""
     if metal_value < 0:
         raise ValueError("Metal value cannot be negative.")
 
-    if mint_year > current_year:
-        raise ValueError("Mint year cannot be in the future.")
-    
-    if mint_year < 0:
-        raise ValueError("Mint year cannot be negative.")
+    if mint_year < 0 or mint_year > current_year:
+        raise ValueError("Invalid mint year.")
 
-    current_year = 2026
-
-    collector_value = (current_year - mint_year) * 10 + metal_value
+    age = current_year - mint_year
+    collector_value = (age * 10) + metal_value
 
     return collector_value
     
