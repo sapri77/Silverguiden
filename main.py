@@ -9,6 +9,7 @@ from coins_1525.ortug import ortug_to_penningar, penningar_to_ortug
 from coins_1525.penning import penning_to_penningar, penningar_to_penning
 from coins_1790.skilling import penningar_to_skilling, skilling_to_penningar
 from silver_weight import calculate_silver_weight_from_daler
+from valuation import calculate_collector_value, calculate_metal_value
 
 # Map each coin (1525 & 1790) to its (to_penningar, from_penningar) functions.
 CONVERTERS = {
@@ -96,6 +97,7 @@ def main():
       raise ValueError("Präglingsåret kan inte vara negativt.")
     if mint_year > 2026:
       raise ValueError("Präglingsåret kan inte vara i framtiden.")
+    
     coins = split_coin_input(user_input)
     results = convert_mixed(coins)
 
@@ -107,6 +109,15 @@ def main():
     total_daler = results["daler"]
     silver_weight = calculate_silver_weight_from_daler(total_daler)
     print(f"\nTotal silvervikt: {silver_weight:.3f} g")
+
+    # Calculate and display metal value, age addition, and total collector value
+    metal_value = calculate_metal_value(silver_weight, silver_price)
+    collector_value = calculate_collector_value(metal_value, mint_year)
+    age_addition = collector_value - metal_value
+
+    print(f"Metallvärde: {metal_value:.2f} kr")
+    print(f"Ålderspåslag: {age_addition:.2f} kr")
+    print(f"Totalt samlarvärde: {collector_value:.2f} kr")
 
   except ValueError as error:
     print(f"Error: {error}")
