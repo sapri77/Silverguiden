@@ -9,11 +9,14 @@ def calculate_metal_value(silver_weight, silver_price):
     metal_value = silver_weight * silver_price
     return metal_value
 
-def calculate_collector_value(metal_value, mint_year):
+def calculate_collector_value(metal_value, mint_year, current_year=2026):
     """Calculate the collector value based on the metal value and mint year."""
     if metal_value < 0:
         raise ValueError("Metal value cannot be negative.")
 
+    if mint_year > current_year:
+        raise ValueError("Mint year cannot be in the future.")
+    
     if mint_year < 0:
         raise ValueError("Mint year cannot be negative.")
 

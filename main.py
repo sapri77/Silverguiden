@@ -94,6 +94,8 @@ def main():
     mint_year = int(input("Ange myntets präglingsår: "))
     if mint_year < 0:
       raise ValueError("Präglingsåret kan inte vara negativt.")
+    if mint_year > 2026:
+      raise ValueError("Präglingsåret kan inte vara i framtiden.")
     coins = split_coin_input(user_input)
     results = convert_mixed(coins)
 
